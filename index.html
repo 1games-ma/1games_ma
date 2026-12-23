@@ -3625,7 +3625,7 @@ input[type="range"].dice-range:focus-visible {
   if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
   const db=firebase.firestore(), auth=firebase.auth(); auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
   auth.onAuthStateChanged(u=>{if(u&&u.email&&localStorage.getItem('1games_email')!==u.email){localStorage.setItem('1games_email',u.email);if(!sessionStorage.getItem('1games_restored')){sessionStorage.setItem('1games_restored','1');location.reload()}}});
-  addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.textContent='نسخة الإصلاح: session-3';b.style.cssText='position:fixed;bottom:4px;left:4px;z-index:9999;background:#000a;color:#f5c518;font:700 10px system-ui;padding:2px 6px;border-radius:8px;direction:rtl';document.body.appendChild(b)});
+  addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.textContent='';b.style.cssText='position:fixed;bottom:4px;left:4px;z-index:9999;background:#000a;color:#f5c518;font:700 10px system-ui;padding:2px 6px;border-radius:8px;direction:rtl';document.body.appendChild(b)});
   const nativeFetch=window.fetch.bind(window);
   const reply=(data,status=200)=>new Response(JSON.stringify({data}),{status,headers:{'content-type':'application/json'}});
   const fail=(msg,status=400)=>new Response(JSON.stringify({error:String(msg&&msg.message||msg)}),{status,headers:{'content-type':'application/json'}});
